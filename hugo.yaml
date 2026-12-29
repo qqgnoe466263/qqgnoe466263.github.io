@@ -1,0 +1,41 @@
+baseURL: https://qqgnoe466263.github.io/
+title: AI 時代的傳統技藝
+theme: PaperMod
+defaultContentLanguage: en
+locale: en-US
+hasCJKLanguage: true
+enableRobotsTXT: true
+
+taxonomies:
+  tag: tags
+
+outputs:
+  home: [HTML, RSS, JSON]
+
+menus:
+  main:
+    - name: Archive
+      identifier: archives
+      pageRef: /archives
+      weight: 10
+    - name: Search
+      identifier: search
+      pageRef: /search
+      weight: 20
+
+params:
+  mainSections: [posts]
+  disableSpecial1stPost: true
+  ShowCodeCopyButtons: true
+  search:
+    fields: [title, tags, summary, content]
+  # PaperMod always links these icons. Use a transparent image for each.
+  assets:
+    favicon: blank.png
+    favicon16x16: blank.png
+    favicon32x32: blank.png
+    apple_touch_icon: blank.png
+
+markup:
+  highlight:
+    noClasses: false

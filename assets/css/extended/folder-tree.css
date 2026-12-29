@@ -1,0 +1,177 @@
+.home-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 28fr) minmax(0, 72fr);
+    align-items: start;
+    gap: var(--gap);
+    max-width: calc(var(--nav-width) + 2 * var(--gap));
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    margin: auto;
+    padding: var(--gap);
+}
+
+.home-layout .main {
+    grid-column: -2;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.folder-tree {
+    position: sticky;
+    top: var(--gap);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.folder-tree summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.folder-tree summary::-webkit-details-marker {
+    display: none;
+}
+
+.folder-tree nav {
+    max-height: calc(100vh - 2 * var(--gap) - 60px);
+    padding: 0 12px 14px;
+    overflow: auto;
+}
+
+.folder-tree ul {
+    list-style: none;
+}
+
+.folder-tree ul ul {
+    margin-inline-start: 15px;
+}
+
+.folder-tree ul ul > li {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--tertiary);
+}
+
+.folder-tree ul ul > li:last-child {
+    border-color: transparent;
+}
+
+.folder-row,
+.folder-tree a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+}
+
+/* Connect each row to its parent, ending the guide at the last child. */
+.folder-tree ul ul .folder-row::before,
+.folder-tree ul ul li > a::before {
+    content: "";
+    position: absolute;
+    inset-block: 0 50%;
+    inset-inline-end: 100%;
+    width: 9px;
+    border-inline-start: 1px solid var(--tertiary);
+    border-bottom: 1px solid var(--tertiary);
+}
+
+.folder-tree li > a {
+    margin-inline-start: 24px;
+}
+
+.folder-tree ul ul li > a::before {
+    width: 33px;
+}
+
+.folder-tree a {
+    flex: 1;
+    gap: 9px;
+    padding: 8px;
+    min-height: 36px;
+    overflow-wrap: anywhere;
+    color: var(--content);
+}
+
+.folder-row a {
+    padding-inline-start: 2px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.folder-row a:only-child {
+    margin-inline-start: 30px;
+}
+
+.folder-tree :is(a, button):hover {
+    background: var(--code-bg);
+}
+
+.folder-tree svg {
+    width: 17px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.folder-row button {
+    align-self: stretch;
+    width: 30px;
+    border-radius: 5px;
+}
+
+.folder-tree summary::after,
+.folder-row button::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border: solid var(--secondary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.folder-row button::before {
+    margin: auto;
+}
+
+.folder-tree[open] summary::after,
+.folder-row button[aria-expanded="true"]::before {
+    transform: translateY(-2px) rotate(45deg);
+}
+
+@media (max-width: 800px) {
+    .home-layout {
+        display: block;
+        max-width: calc(var(--main-width) + 2 * var(--gap));
+    }
+
+    .folder-tree {
+        position: static;
+        margin-bottom: var(--gap);
+    }
+
+    .folder-tree nav {
+        max-height: 50vh;
+    }
+
+    .folder-tree a {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder-tree::details-content {
+        transition: none;
+    }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
+<head>
+    {{- partial "head.html" . }}
+</head>
+<body class="list" id="top">
+    {{ partial "header.html" . }}
+    <div class="home-layout">
+        {{- with site.GetPage "/posts" }}
+        <details class="folder-tree" open>
+            <summary>Folders</summary>
+            <nav aria-label="Post folders">
+                {{ partial "folder-tree.html" . }}
+            </nav>
+        </details>
+        <script>
+            {
+                const tree = document.querySelector('.folder-tree');
+                const compact = window.matchMedia('(max-width: 800px)');
+                const updateLayout = () => { tree.open = !compact.matches; };
+                updateLayout();
+                compact.addEventListener('change', updateLayout);
+
+                for (const button of tree.querySelectorAll('button')) {
+                    const children = document.getElementById(button.getAttribute('aria-controls'));
+                    button.hidden = false;
+                    button.addEventListener('click', () => {
+                        children.hidden = !children.hidden;
+                        button.setAttribute('aria-expanded', String(!children.hidden));
+                    });
+                }
+            }
+        </script>
+        {{- end }}
+        <main class="main">
+            {{- block "main" . }}{{ end }}
+        </main>
+    </div>
+    {{ partial "footer.html" . }}
+</body>
+</html>

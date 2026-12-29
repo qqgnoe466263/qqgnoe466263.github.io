@@ -1,0 +1,143 @@
+.post-content {
+    line-height: 1.85;
+}
+
+.main:has(> .post-single) {
+    --main-width: 52rem;
+}
+
+.post-single {
+    --accent: #427861;
+    --serif: Georgia, "Times New Roman", "Songti TC", "Noto Serif CJK TC", serif;
+}
+
+[data-theme="dark"] .post-single {
+    --accent: #95c8b1;
+}
+
+.post-single .post-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-single .post-title {
+    align-items: center;
+    gap: .35em;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 7.6vw, 2.875rem);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+.post-title .entry-hint svg {
+    display: block;
+    height: .65em;
+}
+
+.post-single .post-content {
+    --content-gap: .95em;
+    font-family: system-ui, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    font-size: clamp(1rem, .875rem + .625vw, 1.125rem);
+    line-height: 1.9;
+    line-break: strict;
+}
+
+.post-single .post-content > p {
+    text-wrap: balance;
+}
+
+.post-single .post-content h2 {
+    margin: 1.6em 0 .8em;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 4vw, 1.75rem);
+    line-height: 1.4;
+}
+
+.post-single .post-content blockquote {
+    margin-block: 1.25em;
+    padding: .6em 1em;
+    border-inline-start: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    color: color-mix(in srgb, var(--accent) 40%, var(--primary));
+    font-family: var(--serif);
+    text-wrap: balance;
+}
+
+.post-single .post-content li::marker {
+    color: var(--accent);
+}
+
+.post-single .post-content > p:has(+ ul) {
+    margin-bottom: .4em;
+}
+
+.post-single .post-content > ul > li {
+    margin-top: 0;
+    padding-inline-start: .25em;
+}
+
+.post-single .post-footer {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.post-entry .entry-content {
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .logo a {
+        font-size: 20px;
+    }
+
+    .post-single {
+        margin-inline: 4px;
+    }
+
+    .post-single .post-content blockquote {
+        padding-inline: .75em;
+    }
+
+    .post-content h1,
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .post-content h2 {
+        font-size: 24px;
+    }
+
+    .post-content h3,
+    .entry-header h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 440px) {
+    .header-nav,
+    .menu {
+        column-gap: 10px;
+    }
+
+    .logo {
+        column-gap: 5px;
+    }
+
+    .logo a {
+        font-size: clamp(16px, 4.5vw, 20px);
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 369px) {
+    .header-nav {
+        padding-inline: 10px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+}
