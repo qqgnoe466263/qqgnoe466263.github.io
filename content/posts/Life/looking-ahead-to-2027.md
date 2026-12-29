@@ -1,7 +1,7 @@
 ---
 title: 'Looking Ahead to 2027'
 date: '2026-12-29T02:10:33Z'
-draft: true
+draft: false
 tags: ["Reflection", "Learning Goals"]
 summary: 'AI 都能解決了，我還學這個做什麼呢？明年，我想找回單純為了興趣而學習的快樂。'
 ---

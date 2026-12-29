@@ -1,6 +1,6 @@
 # AI 時代的傳統技藝
 
-A personal learning journal built with [Hugo](https://gohugo.io/) and [PaperMod](https://github.com/adityatelange/hugo-PaperMod). The repository is private. GitHub Pages and automatic deployment are disabled.
+[AI 時代的傳統技藝](https://qqgnoe466263.github.io/) is a personal learning journal built with [Hugo](https://gohugo.io/) and [PaperMod](https://github.com/adityatelange/hugo-PaperMod). GitHub Actions deploys the site to GitHub Pages on each push to `main`.
 
 ## Preview locally
 
@@ -42,11 +42,13 @@ Edit the title and body in `content/posts/my-note.md`. The headings come from th
 
 For each note, choose one to three English tags. Replace `tags: []` in the front matter with a list such as `tags: ["Reflection", "Learning Goals"]`. Readers can click a tag below the post to find related notes or search by tag name.
 
-New posts start as drafts. Keep `draft: true` while writing. Both preview commands above show drafts, and neither publishes the site to GitHub Pages.
+New posts start as drafts. Keep `draft: true` while writing. Both preview commands above show drafts. **Anyone can read drafts pushed to this public repository**, even though Hugo excludes them from the published site.
+
+To publish a post, set `draft: false`, commit the change, and push to `main`.
 
 ## Set up another computer
 
-Install [Hugo 0.172.4](https://github.com/gohugoio/hugo/releases/tag/v0.172.4) and sign in to GitHub with an account that can access this repository. Clone the site and its theme together.
+Install [Hugo 0.172.4](https://github.com/gohugoio/hugo/releases/tag/v0.172.4) and clone the site and its theme together.
 
 ```sh
 git clone --recurse-submodules https://github.com/qqgnoe466263/qqgnoe466263.github.io.git
